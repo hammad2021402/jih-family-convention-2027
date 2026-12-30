@@ -48,12 +48,12 @@ export function CountdownTimer() {
   ]
 
   return (
-    <div className="flex flex-col items-center gap-2.5">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-400/90">
+    <div className="flex flex-col items-center gap-2">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-400/90 sm:text-[11px]">
         Countdown to Registration Deadline (IST)
       </p>
       <div
-        className="grid grid-cols-4 gap-2.5 sm:gap-3.5"
+        className="grid grid-cols-4 gap-2 sm:gap-3"
         role="timer"
         aria-live="off"
         aria-label="Countdown to registration deadline"
@@ -61,12 +61,12 @@ export function CountdownTimer() {
         {units.map((unit) => (
           <div
             key={unit.label}
-            className="glass-dark flex min-w-[68px] flex-col items-center rounded-2xl border border-gold-400/20 px-3 py-2.5 sm:min-w-[86px] sm:px-4 sm:py-3.5"
+            className="glass-dark flex min-w-[66px] flex-col items-center rounded-2xl border border-gold-400/20 px-2.5 py-2 sm:min-w-[80px] sm:px-3.5 sm:py-2.5"
           >
-            <span className="font-mono text-2xl font-bold tabular-nums tracking-tight text-cream-50 sm:text-3xl">
+            <span className="font-mono text-xl font-bold tabular-nums tracking-tight text-cream-50 sm:text-2xl md:text-[1.75rem]">
               {String(unit.value).padStart(2, '0')}
             </span>
-            <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-300/85 sm:text-[11px]">
+            <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-gold-300/85 sm:text-[10px]">
               {unit.label}
             </span>
           </div>
