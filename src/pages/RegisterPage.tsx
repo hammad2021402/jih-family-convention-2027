@@ -44,7 +44,17 @@ export function RegisterPage() {
           <RegistrationForm variant="page" />
         </div>
 
-        <p className="mt-8 text-center text-xs text-slate-500">
+        <p className="mt-7 text-center text-sm text-slate-600">
+          Already registered?{' '}
+          <Link
+            to="/my-tickets"
+            className="font-semibold text-emerald-800 underline-offset-4 transition-colors hover:text-emerald-950 hover:underline"
+          >
+            Find &amp; download your ticket →
+          </Link>
+        </p>
+
+        <p className="mt-5 text-center text-xs text-slate-500">
           {EVENT_DATE_LABEL} • {VENUE_NAME}
         </p>
       </main>

@@ -12,8 +12,9 @@ export function buildUpiLink(amount: number, refId: string): string {
   return `upi://pay?pa=${PAYMENT_CONFIG.upiId}&pn=${encodedName}&am=${amount}&cu=INR&tn=${encodedNote}`
 }
 
-export function formatINR(amount: number): string {
-  return `₹${amount.toLocaleString('en-IN')}`
+export function formatINR(amount: number | string | null | undefined): string {
+  const num = Number(amount)
+  return `₹${(Number.isFinite(num) ? num : 0).toLocaleString('en-IN')}`
 }
 
 export function formatDateTime(iso: string | null): string {

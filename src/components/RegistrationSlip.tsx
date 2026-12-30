@@ -1,6 +1,5 @@
-import html2canvas from 'html2canvas'
 import { CheckCircle2, Download, Loader2, MessageCircle, Plus, Users } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { type RefObject, useRef, useState } from 'react'
 import {
   EVENT_DATE_LABEL,
   EVENT_TITLE,
@@ -8,12 +7,315 @@ import {
   VENUE_NAME,
   WHATSAPP_GROUP_URL,
 } from '../lib/constants'
-import type { Registration } from '../lib/types'
+import { downloadTicketPass, getTicketStatusMeta } from '../lib/ticketPass'
+import type { Registration, TicketRecord } from '../lib/types'
 import { buildSlipWhatsAppUrl, formatINR } from '../lib/utils'
 
 interface RegistrationSlipProps {
   registration: Registration
   onRegisterAnother: () => void
+}
+
+interface TicketPassCardProps {
+  ticket: TicketRecord
+  cardRef?: RefObject<HTMLDivElement | null>
+}
+
+/**
+ * Captured Pass Card — uses explicit hex inline styles so html2canvas never hits Tailwind v4 oklch().
+ */
+export function TicketPassCard({ ticket, cardRef }: TicketPassCardProps) {
+  const adults = Number(ticket.adults_count) || 0
+  const children = Number(ticket.children_count) || 0
+  const totalAttendees = adults + children
+  const statusMeta = getTicketStatusMeta(ticket.status)
+  const areaLabel = ticket.area || ticket.role || ''
+  const displayPhone = ticket.whatsapp || ticket.phone || ''
+  const displayAmount = ticket.amount ?? ticket.total_amount ?? 0
+
+  return (
+    <div
+      ref={cardRef}
+      style={{
+        backgroundColor: '#ffffff',
+        border: '1px solid #d1d5db',
+        borderRadius: '24px',
+        overflow: 'hidden',
+        boxShadow: '0 8px 28px rgba(6, 64, 49, 0.08)',
+        color: '#0f172a',
+        fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: '#064031',
+          padding: '24px 24px 20px',
+          color: '#fcfaf5',
+          borderBottom: '3px solid #c4962c',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+            gap: '12px',
+            flexWrap: 'wrap',
+          }}
+        >
+          <div>
+            <p
+              style={{
+                fontSize: '11px',
+                fontWeight: 700,
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
+                color: '#d8b24f',
+                margin: 0,
+              }}
+            >
+              {ORG_NAME}
+            </p>
+            <h3
+              style={{
+                fontSize: '24px',
+                fontWeight: 700,
+                fontFamily: '"Playfair Display", Georgia, serif',
+                margin: '4px 0 0',
+                color: '#fcfaf5',
+              }}
+            >
+              {EVENT_TITLE}
+            </h3>
+          </div>
+
+          <span
+            style={{
+              display: 'inline-block',
+              backgroundColor: statusMeta.bgHex,
+              color: statusMeta.textHex,
+              border: `1px solid ${statusMeta.borderHex}`,
+              borderRadius: '9999px',
+              padding: '5px 12px',
+              fontSize: '11px',
+              fontWeight: 700,
+              letterSpacing: '0.03em',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {statusMeta.label}
+          </span>
+        </div>
+
+        <p style={{ fontSize: '12px', color: '#d1fae5', margin: '10px 0 0' }}>
+          {EVENT_DATE_LABEL} • {VENUE_NAME}
+        </p>
+      </div>
+
+      <div style={{ padding: '24px', backgroundColor: '#fcfaf5' }}>
+        {/* Ref ID Strip */}
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            backgroundColor: '#edf9f5',
+            border: '1px dashed #158a6c',
+            borderRadius: '14px',
+            padding: '12px 16px',
+            marginBottom: '20px',
+            flexWrap: 'wrap',
+            gap: '8px',
+          }}
+        >
+          <span
+            style={{
+              fontSize: '11px',
+              fontWeight: 700,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              color: '#0f6f56',
+            }}
+          >
+            Entry Reference ID
+          </span>
+          <span
+            style={{
+              fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+              fontSize: '22px',
+              fontWeight: 800,
+              color: '#042b21',
+              letterSpacing: '0.08em',
+            }}
+          >
+            {ticket.ref_id}
+          </span>
+        </div>
+
+        {/* Details Grid */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+            gap: '16px',
+            fontSize: '14px',
+          }}
+        >
+          <div>
+            <p
+              style={{
+                margin: 0,
+                fontSize: '11px',
+                fontWeight: 600,
+                color: '#64748b',
+                textTransform: 'uppercase',
+              }}
+            >
+              Name
+            </p>
+            <p style={{ margin: '3px 0 0', fontWeight: 700, color: '#0f172a' }}>
+              {ticket.full_name}
+            </p>
+          </div>
+
+          <div>
+            <p
+              style={{
+                margin: 0,
+                fontSize: '11px',
+                fontWeight: 600,
+                color: '#64748b',
+                textTransform: 'uppercase',
+              }}
+            >
+              WhatsApp
+            </p>
+            <p style={{ margin: '3px 0 0', fontWeight: 600, color: '#0f172a' }}>
+              {displayPhone ? `+91 ${displayPhone}` : '—'}
+            </p>
+          </div>
+
+          <div>
+            <p
+              style={{
+                margin: 0,
+                fontSize: '11px',
+                fontWeight: 600,
+                color: '#64748b',
+                textTransform: 'uppercase',
+              }}
+            >
+              Attendees
+            </p>
+            <p style={{ margin: '3px 0 0', fontWeight: 700, color: '#0f172a' }}>
+              {totalAttendees} Total ({adults} aged 10+, {children} below 10)
+            </p>
+          </div>
+
+          <div>
+            <p
+              style={{
+                margin: 0,
+                fontSize: '11px',
+                fontWeight: 600,
+                color: '#64748b',
+                textTransform: 'uppercase',
+              }}
+            >
+              Transport Pick-up
+            </p>
+            <p style={{ margin: '3px 0 0', fontWeight: 700, color: '#0f172a' }}>
+              {ticket.transport}
+            </p>
+          </div>
+
+          <div>
+            <p
+              style={{
+                margin: 0,
+                fontSize: '11px',
+                fontWeight: 600,
+                color: '#64748b',
+                textTransform: 'uppercase',
+              }}
+            >
+              Amount Paid
+            </p>
+            <p style={{ margin: '3px 0 0', fontSize: '18px', fontWeight: 800, color: '#064031' }}>
+              {formatINR(displayAmount)}
+            </p>
+          </div>
+
+          {ticket.utr_number ? (
+            <div>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  color: '#64748b',
+                  textTransform: 'uppercase',
+                }}
+              >
+                UTR Number
+              </p>
+              <p
+                style={{
+                  margin: '3px 0 0',
+                  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+                  fontWeight: 700,
+                  color: '#0f172a',
+                  letterSpacing: '0.04em',
+                }}
+              >
+                {ticket.utr_number}
+              </p>
+            </div>
+          ) : areaLabel ? (
+            <div>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  color: '#64748b',
+                  textTransform: 'uppercase',
+                }}
+              >
+                Affiliation / Area
+              </p>
+              <p style={{ margin: '3px 0 0', fontWeight: 600, color: '#0f172a' }}>
+                {areaLabel}
+              </p>
+            </div>
+          ) : null}
+        </div>
+
+        <div
+          style={{
+            marginTop: '18px',
+            paddingTop: '14px',
+            borderTop: '1px solid #e2e8f0',
+            fontSize: '12px',
+            color: '#475569',
+            display: 'flex',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '8px',
+          }}
+        >
+          <span>
+            {ticket.payer_app_name
+              ? `Payer App Name: ${ticket.payer_app_name}`
+              : areaLabel
+                ? `Area / Role: ${areaLabel}`
+                : ORG_NAME}
+          </span>
+          <span>Please show this slip at the gate</span>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export function RegistrationSlip({
@@ -24,23 +326,12 @@ export function RegistrationSlip({
   const [downloading, setDownloading] = useState(false)
   const [downloadError, setDownloadError] = useState('')
 
-  const totalAttendees = registration.adults_count + registration.children_count
-
   const handleDownloadPass = async () => {
     if (!slipRef.current) return
     setDownloading(true)
     setDownloadError('')
     try {
-      const canvas = await html2canvas(slipRef.current, {
-        scale: 2,
-        backgroundColor: '#fcfaf5',
-        useCORS: true,
-        logging: false,
-      })
-      const link = document.createElement('a')
-      link.download = `FC2027-Pass-${registration.ref_id}.png`
-      link.href = canvas.toDataURL('image/png')
-      link.click()
+      await downloadTicketPass(slipRef.current, registration.ref_id)
     } catch (err) {
       setDownloadError(
         err instanceof Error
@@ -64,216 +355,7 @@ export function RegistrationSlip({
         </div>
       </div>
 
-      {/* Captured Pass Card — uses explicit hex inline styles so html2canvas never hits Tailwind v4 oklch() */}
-      <div
-        ref={slipRef}
-        style={{
-          backgroundColor: '#ffffff',
-          border: '1px solid #d1d5db',
-          borderRadius: '24px',
-          overflow: 'hidden',
-          boxShadow: '0 8px 28px rgba(6, 64, 49, 0.08)',
-          color: '#0f172a',
-          fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
-        }}
-      >
-        <div
-          style={{
-            backgroundColor: '#064031',
-            padding: '24px 24px 20px',
-            color: '#fcfaf5',
-            borderBottom: '3px solid #c4962c',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'flex-start',
-              gap: '12px',
-              flexWrap: 'wrap',
-            }}
-          >
-            <div>
-              <p
-                style={{
-                  fontSize: '11px',
-                  fontWeight: 700,
-                  letterSpacing: '0.16em',
-                  textTransform: 'uppercase',
-                  color: '#d8b24f',
-                  margin: 0,
-                }}
-              >
-                {ORG_NAME}
-              </p>
-              <h3
-                style={{
-                  fontSize: '24px',
-                  fontWeight: 700,
-                  fontFamily: '"Playfair Display", Georgia, serif',
-                  margin: '4px 0 0',
-                  color: '#fcfaf5',
-                }}
-              >
-                {EVENT_TITLE}
-              </h3>
-            </div>
-
-            <span
-              style={{
-                display: 'inline-block',
-                backgroundColor: '#fef3c7',
-                color: '#92400e',
-                border: '1px solid #fcd34d',
-                borderRadius: '9999px',
-                padding: '5px 12px',
-                fontSize: '11px',
-                fontWeight: 700,
-                letterSpacing: '0.03em',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              Pending Verification
-            </span>
-          </div>
-
-          <p style={{ fontSize: '12px', color: '#d1fae5', margin: '10px 0 0' }}>
-            {EVENT_DATE_LABEL} • {VENUE_NAME}
-          </p>
-        </div>
-
-        <div style={{ padding: '24px', backgroundColor: '#fcfaf5' }}>
-          {/* Ref ID Strip */}
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              backgroundColor: '#edf9f5',
-              border: '1px dashed #158a6c',
-              borderRadius: '14px',
-              padding: '12px 16px',
-              marginBottom: '20px',
-              flexWrap: 'wrap',
-              gap: '8px',
-            }}
-          >
-            <span
-              style={{
-                fontSize: '11px',
-                fontWeight: 700,
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                color: '#0f6f56',
-              }}
-            >
-              Entry Reference ID
-            </span>
-            <span
-              style={{
-                fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-                fontSize: '22px',
-                fontWeight: 800,
-                color: '#042b21',
-                letterSpacing: '0.08em',
-              }}
-            >
-              {registration.ref_id}
-            </span>
-          </div>
-
-          {/* Details Grid */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-              gap: '16px',
-              fontSize: '14px',
-            }}
-          >
-            <div>
-              <p style={{ margin: 0, fontSize: '11px', fontWeight: 600, color: '#64748b', textTransform: 'uppercase' }}>
-                Name
-              </p>
-              <p style={{ margin: '3px 0 0', fontWeight: 700, color: '#0f172a' }}>
-                {registration.full_name}
-              </p>
-            </div>
-
-            <div>
-              <p style={{ margin: 0, fontSize: '11px', fontWeight: 600, color: '#64748b', textTransform: 'uppercase' }}>
-                WhatsApp
-              </p>
-              <p style={{ margin: '3px 0 0', fontWeight: 600, color: '#0f172a' }}>
-                +91 {registration.whatsapp}
-              </p>
-            </div>
-
-            <div>
-              <p style={{ margin: 0, fontSize: '11px', fontWeight: 600, color: '#64748b', textTransform: 'uppercase' }}>
-                Attendees
-              </p>
-              <p style={{ margin: '3px 0 0', fontWeight: 700, color: '#0f172a' }}>
-                {totalAttendees} Total ({registration.adults_count} aged 10+,{' '}
-                {registration.children_count} below 10)
-              </p>
-            </div>
-
-            <div>
-              <p style={{ margin: 0, fontSize: '11px', fontWeight: 600, color: '#64748b', textTransform: 'uppercase' }}>
-                Transport Pick-up
-              </p>
-              <p style={{ margin: '3px 0 0', fontWeight: 700, color: '#0f172a' }}>
-                {registration.transport}
-              </p>
-            </div>
-
-            <div>
-              <p style={{ margin: 0, fontSize: '11px', fontWeight: 600, color: '#64748b', textTransform: 'uppercase' }}>
-                Amount Paid
-              </p>
-              <p style={{ margin: '3px 0 0', fontSize: '18px', fontWeight: 800, color: '#064031' }}>
-                {formatINR(registration.amount)}
-              </p>
-            </div>
-
-            <div>
-              <p style={{ margin: 0, fontSize: '11px', fontWeight: 600, color: '#64748b', textTransform: 'uppercase' }}>
-                UTR Number
-              </p>
-              <p
-                style={{
-                  margin: '3px 0 0',
-                  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-                  fontWeight: 700,
-                  color: '#0f172a',
-                  letterSpacing: '0.04em',
-                }}
-              >
-                {registration.utr_number}
-              </p>
-            </div>
-          </div>
-
-          <div
-            style={{
-              marginTop: '18px',
-              paddingTop: '14px',
-              borderTop: '1px solid #e2e8f0',
-              fontSize: '12px',
-              color: '#475569',
-              display: 'flex',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '8px',
-            }}
-          >
-            <span>Payer App Name: {registration.payer_app_name}</span>
-            <span>Please show this slip at the gate</span>
-          </div>
-        </div>
-      </div>
+      <TicketPassCard ticket={registration} cardRef={slipRef} />
 
       {downloadError && (
         <p className="text-center text-xs font-medium text-rose-600">{downloadError}</p>

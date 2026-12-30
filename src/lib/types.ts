@@ -55,3 +55,26 @@ export interface RegistrationFormDraft {
   attendeeNames: string
   transport: TransportOption
 }
+
+/**
+ * Ticket record returned by the public `get_tickets_by_phone` RPC.
+ * Supports both `registrations` column names (`whatsapp`, `role`, `amount`)
+ * and aliased RPC column names (`phone`, `area`, `total_amount`).
+ */
+export type TicketRecord = Pick<
+  Registration,
+  'ref_id' | 'full_name' | 'adults_count' | 'children_count' | 'transport' | 'status'
+> & {
+  id?: string
+  whatsapp?: string | null
+  phone?: string | null
+  role?: string | null
+  area?: string | null
+  amount?: number | null
+  total_amount?: number | null
+  attendee_names?: string | null
+  payer_app_name?: string | null
+  utr_number?: string | null
+  verified_at?: string | null
+  created_at?: string | null
+}

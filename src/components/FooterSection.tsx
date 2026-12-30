@@ -62,13 +62,21 @@ export function FooterSection() {
           <p>
             © 2027 {ORG_NAME} • {EVENT_TITLE} • {VENUE_NAME}
           </p>
-          <Link
-            to="/admin"
-            className="inline-flex items-center gap-1.5 rounded-full border border-cream-50/20 bg-emerald-950/40 px-3.5 py-1.5 text-xs font-medium text-emerald-100/75 transition-colors hover:border-gold-400/50 hover:bg-emerald-900/70 hover:text-gold-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
-          >
-            <Lock className="h-3.5 w-3.5 opacity-80" />
-            Admin Login
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              to="/my-tickets"
+              className="font-medium text-emerald-100/80 underline-offset-4 transition-colors hover:text-gold-100 hover:underline"
+            >
+              My Tickets
+            </Link>
+            <Link
+              to="/admin"
+              className="inline-flex items-center gap-1.5 rounded-full border border-cream-50/20 bg-emerald-950/40 px-3.5 py-1.5 text-xs font-medium text-emerald-100/75 transition-colors hover:border-gold-400/50 hover:bg-emerald-900/70 hover:text-gold-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
+            >
+              <Lock className="h-3.5 w-3.5 opacity-80" />
+              Admin Login
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

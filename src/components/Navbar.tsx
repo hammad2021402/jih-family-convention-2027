@@ -43,6 +43,12 @@ export function Navbar() {
               {link.label}
             </a>
           ))}
+          <Link
+            to="/my-tickets"
+            className="text-sm font-medium text-slate-700 transition-colors hover:text-emerald-800"
+          >
+            My Tickets
+          </Link>
           <div className="flex items-center gap-2.5">
             <Link
               to="/register"
@@ -99,6 +105,13 @@ export function Navbar() {
                 {link.label}
               </a>
             ))}
+            <Link
+              to="/my-tickets"
+              onClick={() => setOpen(false)}
+              className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-900"
+            >
+              My Tickets
+            </Link>
             <a
               href="#tracker"
               onClick={() => setOpen(false)}
