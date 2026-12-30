@@ -68,20 +68,20 @@ function TicketResultCard({ ticket }: { ticket: TicketRecord }) {
           </div>
 
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${
-              ticket.status === 'VERIFIED'
+            className={`inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold leading-snug ${
+              statusMeta.normalized === 'VERIFIED'
                 ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                : ticket.status === 'MISMATCH'
+                : statusMeta.normalized === 'MISMATCH'
                   ? 'border-rose-200 bg-rose-50 text-rose-800'
                   : 'border-amber-200 bg-amber-50 text-amber-800'
             }`}
           >
-            {ticket.status === 'VERIFIED' ? (
-              <CheckCircle2 className="h-3.5 w-3.5" />
+            {statusMeta.normalized === 'VERIFIED' ? (
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
             ) : (
-              <Clock className="h-3.5 w-3.5" />
+              <Clock className="h-3.5 w-3.5 shrink-0" />
             )}
-            {statusMeta.label}
+            <span>{statusMeta.label}</span>
           </span>
         </div>
 

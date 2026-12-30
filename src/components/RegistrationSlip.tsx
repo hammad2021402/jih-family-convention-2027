@@ -1,4 +1,4 @@
-import { CheckCircle2, Download, Loader2, MessageCircle, Plus, Users } from 'lucide-react'
+import { CheckCircle2, Clock, Download, Loader2, MessageCircle, Plus, Users } from 'lucide-react'
 import { type RefObject, useRef, useState } from 'react'
 import {
   EVENT_DATE_LABEL,
@@ -115,8 +115,8 @@ export function TicketPassCard({ ticket, cardRef }: TicketPassCardProps) {
               padding: '5px 12px',
               fontSize: '11px',
               fontWeight: 700,
-              letterSpacing: '0.03em',
-              whiteSpace: 'nowrap',
+              letterSpacing: '0.02em',
+              lineHeight: 1.35,
             }}
           >
             {statusMeta.label}
@@ -359,17 +359,33 @@ export function RegistrationSlip({
     }
   }
 
+  const isVerified = getTicketStatusMeta(registration.status).normalized === 'VERIFIED'
+
   return (
     <div className="space-y-6">
-      <div className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm text-emerald-950">
-        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-        <div>
-          <p className="font-semibold">JazakAllah Khair! Your registration is submitted.</p>
-          <p className="mt-0.5 text-xs text-emerald-800/90">
-            Save your pass below and share it on WhatsApp. Our team will verify your UTR shortly.
-          </p>
+      {isVerified ? (
+        <div className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm text-emerald-950">
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
+          <div>
+            <p className="font-semibold">Verified — Your pass is valid for entry.</p>
+            <p className="mt-0.5 text-xs text-emerald-800/90">
+              Save your pass below and show it at the venue gate on Sunday, 3 January 2027.
+            </p>
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3.5 text-sm text-amber-950">
+          <Clock className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+          <div>
+            <p className="font-semibold">
+              Pending Verification — Not valid for entry until verified
+            </p>
+            <p className="mt-0.5 text-xs text-amber-800/90">
+              JazakAllah Khair! Your registration is submitted. Save your pass below and our team will verify your UTR shortly.
+            </p>
+          </div>
+        </div>
+      )}
 
       <TicketPassCard ticket={registration} cardRef={slipRef} />
 

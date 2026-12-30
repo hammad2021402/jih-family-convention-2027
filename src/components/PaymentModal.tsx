@@ -1,5 +1,6 @@
 import {
   AlertCircle,
+  AlertTriangle,
   ArrowLeft,
   Building2,
   Check,
@@ -10,6 +11,7 @@ import {
   QrCode,
   ShieldCheck,
   Smartphone,
+  UploadCloud,
   X,
 } from 'lucide-react'
 import { QRCodeCanvas } from 'qrcode.react'
@@ -34,6 +36,19 @@ interface PaymentModalProps {
 
 type PaymentTab = 'upi' | 'bank'
 type ModalStep = 'pay' | 'confirm'
+type OcrStatus = 'idle' | 'scanning' | 'found' | 'not_found'
+
+const KEYWORD_UTR_REGEX =
+  /(?:UTR|UPI\s*Ref(?:\s*No\.?)?|Ref(?:\s*No\.?)?|Transaction\s*ID)[:\s#-]*(\d{12})/i
+const STANDALONE_UTR_REGEX = /\b\d{12}\b/
+
+function extractUtrFromOcrText(text: string): string | null {
+  const keywordMatch = text.match(KEYWORD_UTR_REGEX)
+  if (keywordMatch?.[1]) return keywordMatch[1]
+
+  const standaloneMatch = text.match(STANDALONE_UTR_REGEX)
+  return standaloneMatch?.[0] ?? null
+}
 
 function CopyButton({ value, label }: { value: string; label: string }) {
   const [copied, setCopied] = useState(false)
@@ -74,11 +89,70 @@ export function PaymentModal({ draft, totalAmount, onClose, onSuccess }: Payment
   const [step, setStep] = useState<ModalStep>('pay')
   const [payerAppName, setPayerAppName] = useState(draft.fullName)
   const [utrNumber, setUtrNumber] = useState('')
+  const [screenshotName, setScreenshotName] = useState('')
+  const [screenshotPreviewUrl, setScreenshotPreviewUrl] = useState<string | null>(null)
+  const [draggingShot, setDraggingShot] = useState(false)
+  const [ocrStatus, setOcrStatus] = useState<OcrStatus>('idle')
   const [submitting, setSubmitting] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
   const qrWrapperRef = useRef<HTMLDivElement | null>(null)
+  const shotInputRef = useRef<HTMLInputElement | null>(null)
+  const ocrRunRef = useRef(0)
 
   const upiLink = useMemo(() => buildUpiLink(totalAmount, refId), [totalAmount, refId])
+
+  useEffect(() => {
+    return () => {
+      if (screenshotPreviewUrl) {
+        URL.revokeObjectURL(screenshotPreviewUrl)
+      }
+    }
+  }, [screenshotPreviewUrl])
+
+  const handleClearScreenshot = () => {
+    ocrRunRef.current += 1
+    setScreenshotName('')
+    setScreenshotPreviewUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev)
+      return null
+    })
+    setOcrStatus('idle')
+    if (shotInputRef.current) shotInputRef.current.value = ''
+  }
+
+  const handleScreenshotFile = async (file: File) => {
+    if (!file.type.startsWith('image/')) {
+      setOcrStatus('not_found')
+      return
+    }
+
+    const runId = ++ocrRunRef.current
+    const objectUrl = URL.createObjectURL(file)
+    setScreenshotName(file.name)
+    setScreenshotPreviewUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev)
+      return objectUrl
+    })
+    setOcrStatus('scanning')
+    setErrorMsg('')
+
+    try {
+      const { recognize } = await import('tesseract.js')
+      const result = await recognize(file, 'eng')
+      if (ocrRunRef.current !== runId) return
+
+      const extractedUtr = extractUtrFromOcrText(result.data.text ?? '')
+      if (extractedUtr) {
+        setUtrNumber(extractedUtr)
+        setOcrStatus('found')
+      } else {
+        setOcrStatus('not_found')
+      }
+    } catch {
+      if (ocrRunRef.current !== runId) return
+      setOcrStatus('not_found')
+    }
+  }
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow
@@ -180,7 +254,27 @@ export function PaymentModal({ draft, totalAmount, onClose, onSuccess }: Payment
 
     setSubmitting(true)
 
+    const DUPLICATE_UTR_MSG =
+      'This UTR number has already been used for another registration. Please check your UTR or use Find My Ticket.'
+
     try {
+      // 1. Check whether this UTR is already used (safe SECURITY DEFINER RPC)
+      const cleanedUtr = cleanUtr.replace(/\D/g, '')
+      const { data: isUsed, error: checkError } = await supabase.rpc('is_utr_already_used', {
+        p_utr: cleanedUtr,
+      })
+
+      if (checkError) {
+        setErrorMsg(`Could not verify UTR number: ${checkError.message}`)
+        return
+      }
+
+      if (isUsed === true) {
+        setErrorMsg(DUPLICATE_UTR_MSG)
+        return
+      }
+
+      // 2. Insert without .select()/.single() so anon users don't hit SELECT RLS restrictions
       let currentRefId = refId
       for (let attempt = 0; attempt < 2; attempt += 1) {
         const payload: NewRegistrationInput = {
@@ -194,35 +288,46 @@ export function PaymentModal({ draft, totalAmount, onClose, onSuccess }: Payment
           transport: draft.transport,
           amount: totalAmount,
           payer_app_name: cleanName,
-          utr_number: cleanUtr,
+          utr_number: cleanedUtr,
           status: 'PENDING',
         }
 
-        const { data, error } = await supabase
-          .from('registrations')
-          .insert(payload)
-          .select()
-          .single()
+        const { error: insertError } = await supabase.from('registrations').insert(payload)
 
-        if (!error && data) {
-          onSuccess(data as Registration)
+        if (!insertError) {
+          const confirmationRecord: Registration = {
+            id: currentRefId,
+            ref_id: payload.ref_id,
+            full_name: payload.full_name,
+            whatsapp: payload.whatsapp,
+            role: payload.role,
+            adults_count: payload.adults_count,
+            children_count: payload.children_count,
+            attendee_names: payload.attendee_names || null,
+            transport: payload.transport,
+            amount: payload.amount,
+            payer_app_name: payload.payer_app_name,
+            utr_number: payload.utr_number,
+            status: payload.status,
+            verified_at: null,
+            created_at: new Date().toISOString(),
+          }
+          onSuccess(confirmationRecord)
           return
         }
 
-        if (error?.code === '23505') {
-          const msg = `${error.message ?? ''} ${error.details ?? ''}`.toLowerCase()
+        if (insertError.code === '23505') {
+          const msg = `${insertError.message ?? ''} ${insertError.details ?? ''}`.toLowerCase()
           if (msg.includes('ref_id') && attempt === 0) {
             currentRefId = generateRefId()
             setRefId(currentRefId)
             continue
           }
-          setErrorMsg(
-            'This UTR number is already registered. Please enter the unique 12-digit UTR from your payment app.',
-          )
+          setErrorMsg(DUPLICATE_UTR_MSG)
           return
         }
 
-        setErrorMsg(error?.message || 'Unable to save registration. Please try again.')
+        setErrorMsg(insertError.message || 'Unable to save registration. Please try again.')
         return
       }
     } catch (err) {
@@ -487,6 +592,101 @@ export function PaymentModal({ draft, totalAmount, onClose, onSuccess }: Payment
                   }}
                   placeholder="Account holder name on PhonePe / GPay / Bank"
                   className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-colors focus:border-emerald-700 focus:ring-2 focus:ring-emerald-200"
+                />
+              </div>
+
+              {/* Optional Payment Screenshot Upload (Local OCR only) */}
+              <div className="space-y-2.5">
+                {!screenshotPreviewUrl ? (
+                  <div
+                    onDragOver={(e) => {
+                      e.preventDefault()
+                      setDraggingShot(true)
+                    }}
+                    onDragLeave={() => setDraggingShot(false)}
+                    onDrop={(e) => {
+                      e.preventDefault()
+                      setDraggingShot(false)
+                      const file = e.dataTransfer.files?.[0]
+                      if (file) void handleScreenshotFile(file)
+                    }}
+                    onClick={() => shotInputRef.current?.click()}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        shotInputRef.current?.click()
+                      }
+                    }}
+                    className={`flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-dashed px-4 py-3.5 transition-all ${
+                      draggingShot
+                        ? 'border-emerald-600 bg-emerald-50'
+                        : 'border-emerald-900/20 bg-cream-50/70 hover:border-emerald-600 hover:bg-emerald-50/50'
+                    }`}
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800">
+                      <UploadCloud className="h-5 w-5" />
+                    </span>
+                    <div className="min-w-0 flex-1 text-left">
+                      <p className="text-xs font-semibold leading-snug text-emerald-950 sm:text-[13px]">
+                        Upload payment screenshot to auto-fill UTR (PhonePe, GPay, Paytm)
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-slate-500">
+                        Optional • Scanned locally in your browser, never uploaded
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-3 rounded-2xl border border-emerald-900/12 bg-cream-50/80 p-3">
+                    <img
+                      src={screenshotPreviewUrl}
+                      alt="Uploaded payment screenshot preview"
+                      className="h-14 w-14 shrink-0 rounded-xl border border-slate-200 bg-white object-cover"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-xs font-semibold text-slate-800">
+                        {screenshotName}
+                      </p>
+                      {ocrStatus === 'scanning' && (
+                        <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-800">
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          Scanning screenshot for UTR...
+                        </p>
+                      )}
+                      {ocrStatus === 'found' && (
+                        <p className="mt-1 inline-flex items-start gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-1 text-[11px] font-semibold text-emerald-800">
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                          <span>UTR detected &amp; filled! Please double-check before submitting.</span>
+                        </p>
+                      )}
+                      {ocrStatus === 'not_found' && (
+                        <p className="mt-1 inline-flex items-start gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-2 py-1 text-[11px] font-medium text-amber-900">
+                          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
+                          <span>Couldn&apos;t read UTR automatically—please type the 12-digit UTR below.</span>
+                        </p>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleClearScreenshot}
+                      className="shrink-0 rounded-full p-1.5 text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-800"
+                      aria-label="Remove uploaded screenshot"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                )}
+
+                <input
+                  ref={shotInputRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0]
+                    if (file) void handleScreenshotFile(file)
+                  }}
                 />
               </div>
 
