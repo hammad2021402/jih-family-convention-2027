@@ -7,9 +7,11 @@ export function generateRefId(): string {
 }
 
 export function buildUpiLink(amount: number, refId: string): string {
-  const encodedName = encodeURIComponent(PAYMENT_CONFIG.recipientName)
-  const encodedNote = encodeURIComponent(refId)
-  return `upi://pay?pa=${PAYMENT_CONFIG.upiId}&pn=${encodedName}&am=${amount}&cu=INR&tn=${encodedNote}`
+  const pa = encodeURIComponent(PAYMENT_CONFIG.upiId)
+  const pn = encodeURIComponent(PAYMENT_CONFIG.recipientName)
+  const am = encodeURIComponent(String(amount))
+  const tn = encodeURIComponent(refId)
+  return `upi://pay?pa=${pa}&pn=${pn}&am=${am}&cu=INR&tn=${tn}`
 }
 
 export function formatINR(amount: number | string | null | undefined): string {

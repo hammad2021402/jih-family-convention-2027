@@ -14,10 +14,10 @@ export const VENUE_NAME = 'Velugumatla Urban Park, Khammam'
 export const VENUE_MAPS_URL =
   'https://www.google.com/maps/search/?api=1&query=Velugumatla+Urban+Park+Khammam+Telangana'
 
-// Payment details (Zero-commission direct UPI & Bank Transfer)
+// Payment details (Zero-commission direct PhonePe Business Merchant P2M & Bank Transfer)
 export const PAYMENT_CONFIG = {
-  recipientName: 'YOUSUF SHARIEF MOHAMMED',
-  upiId: '8179294945@ybl',
+  recipientName: 'CITY LIGHT HOUSE',
+  upiId: 'Q027686729@ybl',
   phoneDisplay: '81792 94945',
   phoneDigits: '918179294945',
   bankAccountNumber: '[ADD_ACCOUNT_NUMBER]',

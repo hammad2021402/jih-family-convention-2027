@@ -339,7 +339,7 @@ export function PaymentModal({ draft, totalAmount, onClose, onSuccess }: Payment
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-emerald-950/65 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-[60] flex items-end justify-center bg-emerald-950/65 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="payment-modal-title"
@@ -447,15 +447,16 @@ export function PaymentModal({ draft, totalAmount, onClose, onSuccess }: Payment
 
                   {/* Recipient Details */}
                   <div className="divide-y divide-slate-100 rounded-2xl border border-emerald-900/10 bg-white px-4">
-                    <div className="flex items-center justify-between gap-2 py-3">
-                      <div>
-                        <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
-                          Recipient Name
-                        </p>
-                        <p className="text-sm font-semibold text-slate-900">
-                          {PAYMENT_CONFIG.recipientName}
-                        </p>
-                      </div>
+                    <div className="py-3">
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                        Recipient Name
+                      </p>
+                      <p className="text-sm font-semibold text-slate-900">
+                        {PAYMENT_CONFIG.recipientName}
+                      </p>
+                      <p className="mt-1 text-[11px] leading-relaxed text-emerald-800/85">
+                        Official collection account: City Light House (for JIH Khammam North Family Convention 2027)
+                      </p>
                     </div>
 
                     <div className="flex items-center justify-between gap-2 py-3">
