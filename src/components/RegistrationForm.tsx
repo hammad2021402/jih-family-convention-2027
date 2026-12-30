@@ -7,7 +7,8 @@ import { PaymentModal } from './PaymentModal'
 import { RegistrationSlip } from './RegistrationSlip'
 
 interface RegistrationFormProps {
-  onRegistered: () => void
+  onRegistered?: () => void
+  variant?: 'section' | 'page'
 }
 
 const INITIAL_DRAFT: RegistrationFormDraft = {
@@ -20,7 +21,10 @@ const INITIAL_DRAFT: RegistrationFormDraft = {
   transport: TRANSPORT_OPTIONS[0],
 }
 
-export function RegistrationForm({ onRegistered }: RegistrationFormProps) {
+export function RegistrationForm({
+  onRegistered,
+  variant = 'section',
+}: RegistrationFormProps) {
   const [draft, setDraft] = useState<RegistrationFormDraft>(INITIAL_DRAFT)
   const [errors, setErrors] = useState<{ fullName?: string; whatsapp?: string; role?: string }>({})
   const [modalOpen, setModalOpen] = useState(false)
@@ -51,12 +55,9 @@ export function RegistrationForm({ onRegistered }: RegistrationFormProps) {
   const handleRegistrationSuccess = (record: Registration) => {
     setModalOpen(false)
     setCompletedRegistration(record)
-    onRegistered()
-    // Scroll smoothly to slip
-    const el = document.getElementById('register')
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+    onRegistered?.()
+    // Scroll smoothly to top of slip
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const handleReset = () => {
@@ -65,21 +66,27 @@ export function RegistrationForm({ onRegistered }: RegistrationFormProps) {
     setErrors({})
   }
 
+  const isPage = variant === 'page'
+
   return (
     <section
       id="register"
-      className="border-t border-emerald-900/10 bg-cream-100/60 py-14 sm:py-20"
+      className={
+        isPage
+          ? ''
+          : 'border-t border-emerald-900/10 bg-cream-100/60 py-14 sm:py-20'
+      }
     >
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
+      <div className={isPage ? 'mx-auto max-w-3xl' : 'mx-auto max-w-3xl px-4 sm:px-6'}>
         <div className="mb-8 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-semibold text-emerald-900">
-            <ShieldCheck className="h-3.5 w-3.5" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-700/15 bg-emerald-100/80 px-3.5 py-1 text-xs font-semibold text-emerald-900 shadow-2xs">
+            <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" />
             Zero-Commission Direct Registration
           </span>
-          <h2 className="mt-3 font-serif text-3xl font-bold text-emerald-950 sm:text-4xl">
+          <h1 className="mt-3.5 font-serif text-3xl font-bold tracking-tight text-emerald-950 sm:text-4xl">
             Register Your Family
-          </h2>
-          <p className="mt-2 text-sm text-slate-600 sm:text-base">
+          </h1>
+          <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
             Complete your details below and pay directly via UPI or Bank Transfer. Children below 10 attend free.
           </p>
         </div>
@@ -93,7 +100,7 @@ export function RegistrationForm({ onRegistered }: RegistrationFormProps) {
           <form
             onSubmit={validateAndOpenPayment}
             noValidate
-            className="overflow-hidden rounded-3xl border border-emerald-900/10 bg-white shadow-sm"
+            className="editorial-card overflow-hidden rounded-3xl"
           >
             <div className="space-y-6 p-5 sm:p-8">
               {/* Personal Info */}
@@ -356,7 +363,7 @@ export function RegistrationForm({ onRegistered }: RegistrationFormProps) {
 
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-7 py-3.5 text-sm font-bold text-emerald-950 shadow-md transition-all hover:bg-gold-400 active:scale-[0.98] sm:text-base"
+                className="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold sm:text-base"
               >
                 Continue to pay {formatINR(totalAmount)}
                 <ArrowRight className="h-4 w-4" />

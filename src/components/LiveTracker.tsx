@@ -5,10 +5,10 @@ import { getSupabaseConfigError, supabase } from '../lib/supabase'
 import type { PublicStatRow } from '../lib/types'
 
 interface LiveTrackerProps {
-  refreshTrigger: number
+  refreshTrigger?: number
 }
 
-export function LiveTracker({ refreshTrigger }: LiveTrackerProps) {
+export function LiveTracker({ refreshTrigger = 0 }: LiveTrackerProps) {
   const [rows, setRows] = useState<PublicStatRow[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string>('')
@@ -148,12 +148,12 @@ export function LiveTracker({ refreshTrigger }: LiveTrackerProps) {
 
       {/* Stat Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-emerald-900/10 bg-white p-5 shadow-sm">
+        <div className="editorial-card editorial-card-hover rounded-3xl p-6">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Total Families
             </span>
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800 ring-1 ring-emerald-700/10">
               <Users className="h-5 w-5" />
             </span>
           </div>
@@ -163,12 +163,12 @@ export function LiveTracker({ refreshTrigger }: LiveTrackerProps) {
           <p className="mt-1 text-xs text-slate-500">Registered family entries</p>
         </div>
 
-        <div className="rounded-2xl border border-emerald-900/10 bg-white p-5 shadow-sm">
+        <div className="editorial-card editorial-card-hover rounded-3xl p-6">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Aged 10 and above
             </span>
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-100 text-gold-600">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-100 text-gold-600 ring-1 ring-gold-500/20">
               <UserCheck className="h-5 w-5" />
             </span>
           </div>
@@ -178,12 +178,12 @@ export function LiveTracker({ refreshTrigger }: LiveTrackerProps) {
           <p className="mt-1 text-xs text-slate-500">₹100 per person</p>
         </div>
 
-        <div className="rounded-2xl border border-emerald-900/10 bg-white p-5 shadow-sm">
+        <div className="editorial-card editorial-card-hover rounded-3xl p-6">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Children below 10
             </span>
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-700/10">
               <Baby className="h-5 w-5" />
             </span>
           </div>
@@ -195,7 +195,7 @@ export function LiveTracker({ refreshTrigger }: LiveTrackerProps) {
       </div>
 
       {/* Area-wise Table */}
-      <div className="mt-6 overflow-hidden rounded-2xl border border-emerald-900/10 bg-white shadow-sm">
+      <div className="editorial-card mt-6 overflow-hidden rounded-3xl">
         <div className="flex items-center gap-2 border-b border-emerald-900/10 bg-cream-100/70 px-5 py-3.5">
           <Bus className="h-4 w-4 text-emerald-800" />
           <h3 className="text-sm font-semibold text-emerald-950">

@@ -2,28 +2,30 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
   --font-display: "Playfair Display", Georgia, serif;
   --font-arabic: "Amiri", "Traditional Arabic", serif;
   --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
 
   --color-cream-50: #fcfaf5;
-  --color-cream-100: #f7f3e8;
-  --color-cream-200: #eee6d3;
-  --color-cream-300: #e2d5b7;
+  --color-cream-100: #f6f1e4;
+  --color-cream-200: #ece2cc;
+  --color-cream-300: #dfd1b0;
 
-  --color-emerald-950: #042b21;
-  --color-emerald-900: #064031;
-  --color-emerald-800: #0a5844;
+  --color-emerald-950: #03261d;
+  --color-emerald-900: #063d2f;
+  --color-emerald-800: #0a5642;
   --color-emerald-700: #0f6f56;
   --color-emerald-600: #158a6c;
   --color-emerald-500: #1fa884;
   --color-emerald-100: #d5f2e9;
   --color-emerald-50: #edf9f5;
 
-  --color-gold-600: #a17822;
-  --color-gold-500: #c4962c;
-  --color-gold-400: #d8b24f;
-  --color-gold-100: #f7eed3;
+  --color-gold-600: #9f751d;
+  --color-gold-500: #c89b32;
+  --color-gold-400: #dcb857;
+  --color-gold-300: #e7cc7e;
+  --color-gold-100: #f8efd4;
 }
 
 @layer base {
@@ -31,29 +33,182 @@
     font-family: var(--font-sans);
     background-color: var(--color-cream-50);
     color: #1e293b;
+    scroll-behavior: smooth;
   }
 
   body {
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
   }
 }
 
+/* Deep emerald background with tasteful geometric 8-point Islamic star lattice & radial glows */
 .islamic-pattern {
-  background-color: #064031;
+  background-color: #053629;
   background-image:
-    radial-gradient(circle at 20% 25%, rgba(216, 178, 79, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 80% 70%, rgba(31, 168, 132, 0.18) 0%, transparent 50%),
-    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23d8b24f' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M30 0l8.787 21.213L60 30l-21.213 8.787L30 60l-8.787-21.213L0 30l21.213-8.787z'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    radial-gradient(ellipse 65% 55% at 15% 20%, rgba(220, 184, 87, 0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 55% at 85% 75%, rgba(31, 168, 132, 0.22) 0%, transparent 62%),
+    radial-gradient(circle at 50% 0%, rgba(220, 184, 87, 0.1) 0%, transparent 45%),
+    linear-gradient(160deg, rgba(3, 38, 29, 0.92) 0%, rgba(6, 61, 47, 0.86) 50%, rgba(3, 38, 29, 0.95) 100%),
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23dcb857' stroke-opacity='0.11' stroke-width='0.9'%3E%3Cpath d='M40 4 L49.5 30.5 L76 40 L49.5 49.5 L40 76 L30.5 49.5 L4 40 L30.5 30.5 Z'/%3E%3Crect x='19' y='19' width='42' height='42' transform='rotate(45 40 40)' stroke-opacity='0.07'/%3E%3Ccircle cx='40' cy='40' r='7' stroke-opacity='0.13'/%3E%3Cpath d='M0 0 L12 12 M80 0 L68 12 M0 80 L12 68 M80 80 L68 68' stroke-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Soft tinted editorial backdrop for distraction-free /register page */
+.register-backdrop {
+  background-color: #f8f4ea;
+  background-image:
+    radial-gradient(ellipse 55% 45% at 10% 8%, rgba(21, 138, 108, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 45% at 92% 14%, rgba(200, 155, 50, 0.1) 0%, transparent 58%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(6, 61, 47, 0.06) 0%, transparent 65%),
+    url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230a5642' stroke-opacity='0.035' stroke-width='0.7'%3E%3Cpath d='M24 6 L29 19 L42 24 L29 29 L24 42 L19 29 L6 24 L19 19 Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Glassmorphism surfaces & layered elevation */
+.glass-nav {
+  background-color: rgba(252, 250, 245, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgba(6, 61, 47, 0.07), 0 8px 24px -18px rgba(3, 38, 29, 0.25);
+}
+
+.glass-dark {
+  background: linear-gradient(180deg, rgba(3, 38, 29, 0.52) 0%, rgba(3, 38, 29, 0.36) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(248, 239, 212, 0.12),
+    0 24px 48px -20px rgba(2, 24, 18, 0.55);
+}
+
+.editorial-card {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(6, 61, 47, 0.09);
+  box-shadow:
+    0 1px 2px rgba(3, 38, 29, 0.04),
+    0 12px 32px -18px rgba(3, 38, 29, 0.16);
+}
+
+.editorial-card-hover {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.editorial-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(200, 155, 50, 0.4);
+  box-shadow:
+    0 2px 6px rgba(3, 38, 29, 0.05),
+    0 22px 44px -20px rgba(3, 38, 29, 0.22);
+}
+
+/* Primary glowing antique-gold CTA */
+.btn-gold {
+  background: linear-gradient(135deg, #dcb857 0%, #c89b32 100%);
+  color: #03261d;
+  box-shadow:
+    0 1px 0 rgba(255, 248, 224, 0.5) inset,
+    0 8px 22px -6px rgba(200, 155, 50, 0.55),
+    0 2px 6px rgba(3, 38, 29, 0.22);
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 1px 0 rgba(255, 248, 224, 0.6) inset,
+    0 14px 30px -6px rgba(220, 184, 87, 0.62),
+    0 4px 10px rgba(3, 38, 29, 0.28);
+}
+
+.btn-gold:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Crisp emerald primary/secondary pill micro-interactions */
+.btn-emerald {
+  box-shadow: 0 6px 16px -8px rgba(6, 61, 47, 0.5);
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn-emerald:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -8px rgba(6, 61, 47, 0.58);
+}
+
+.btn-emerald:active {
+  transform: translateY(0) scale(0.985);
 }
 
 .font-arabic-verse {
   font-family: var(--font-arabic);
-  line-height: 2.1;
+  line-height: 2.15;
 }
 
 .font-urdu-verse {
   font-family: var(--font-urdu);
-  line-height: 2.35;
+  line-height: 2.4;
+}
+
+/* Subtle gold hairline divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(220, 184, 87, 0.45) 50%,
+    transparent 100%
+  );
+}
+
+/* Entrance animations */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-delay-1 {
+  animation-delay: 80ms;
+}
+
+.animate-delay-2 {
+  animation-delay: 160ms;
+}
+
+.animate-delay-3 {
+  animation-delay: 240ms;
+}
+
+.animate-delay-4 {
+  animation-delay: 320ms;
 }
 
 /* Smooth modal entry */
@@ -69,5 +224,22 @@
 }
 
 .animate-modal-in {
-  animation: modal-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: modal-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-modal-in {
+    animation: none;
+  }
+
+  .editorial-card-hover,
+  .btn-gold,
+  .btn-emerald {
+    transition: none;
+  }
 }

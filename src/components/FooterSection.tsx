@@ -4,13 +4,17 @@ import { CONTACTS, EVENT_TITLE, ORG_NAME, VENUE_NAME } from '../lib/constants'
 
 export function FooterSection() {
   return (
-    <footer id="contact" className="islamic-pattern text-cream-50">
-      <div className="mx-auto max-w-6xl px-4 pb-12 pt-14 sm:px-6 sm:pt-16">
+    <footer id="contact" className="islamic-pattern relative overflow-hidden text-cream-50">
+      <div
+        className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[38rem] -translate-x-1/2 rounded-full bg-gold-400/10 blur-3xl"
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-16 sm:px-6 sm:pt-20">
         <div className="mb-10 text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
             Contact Organisers
           </span>
-          <h2 className="mt-2 font-serif text-2xl font-bold sm:text-3xl">
+          <h2 className="mt-2.5 font-serif text-2xl font-bold sm:text-3xl">
             Need help with registration or transport?
           </h2>
           <p className="mt-2 text-sm text-emerald-100/80">
@@ -18,11 +22,11 @@ export function FooterSection() {
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="mx-auto grid max-w-3xl grid-cols-1 gap-5 sm:grid-cols-2">
           {[CONTACTS.gents, CONTACTS.ladies].map((person) => (
             <div
               key={person.phoneDisplay}
-              className="rounded-3xl border border-gold-400/25 bg-emerald-950/50 p-6 backdrop-blur-sm"
+              className="glass-dark rounded-3xl border border-gold-400/25 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-400/45"
             >
               <span className="inline-block rounded-full bg-gold-500/20 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-gold-100">
                 {person.label}

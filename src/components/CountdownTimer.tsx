@@ -61,12 +61,12 @@ export function CountdownTimer() {
         {units.map((unit) => (
           <div
             key={unit.label}
-            className="flex min-w-[68px] flex-col items-center rounded-2xl border border-cream-50/15 bg-emerald-950/55 px-3 py-2.5 shadow-inner backdrop-blur-sm sm:min-w-[82px] sm:px-4 sm:py-3"
+            className="glass-dark flex min-w-[68px] flex-col items-center rounded-2xl border border-gold-400/20 px-3 py-2.5 sm:min-w-[86px] sm:px-4 sm:py-3.5"
           >
             <span className="font-mono text-2xl font-bold tabular-nums tracking-tight text-cream-50 sm:text-3xl">
               {String(unit.value).padStart(2, '0')}
             </span>
-            <span className="mt-0.5 text-[10px] font-medium uppercase tracking-widest text-emerald-100/75 sm:text-[11px]">
+            <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-300/85 sm:text-[11px]">
               {unit.label}
             </span>
           </div>
