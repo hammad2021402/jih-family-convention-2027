@@ -196,21 +196,23 @@ export function LiveTracker({ refreshTrigger = 0 }: LiveTrackerProps) {
 
       {/* Area-wise Table */}
       <div className="editorial-card mt-6 overflow-hidden rounded-3xl">
-        <div className="flex items-center gap-2 border-b border-emerald-900/10 bg-cream-100/70 px-5 py-3.5">
-          <Bus className="h-4 w-4 text-emerald-800" />
-          <h3 className="text-sm font-semibold text-emerald-950">
+        <div className="flex items-center gap-2 border-b border-emerald-900/10 bg-cream-100/70 px-4 py-3.5 sm:px-5">
+          <Bus className="h-4 w-4 shrink-0 text-emerald-800" />
+          <h3 className="text-xs font-semibold text-emerald-950 sm:text-sm">
             Area-wise Breakdown by Bus Pick-up Point
           </h3>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[460px] text-left text-sm">
+          <table className="w-full text-left text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-slate-100 bg-slate-50/70 text-xs uppercase tracking-wider text-slate-500">
-                <th className="px-5 py-3 font-semibold">Pick-up Point</th>
-                <th className="px-5 py-3 text-right font-semibold">Families</th>
-                <th className="px-5 py-3 text-right font-semibold">Aged 10+</th>
-                <th className="px-5 py-3 text-right font-semibold">Below 10</th>
-                <th className="px-5 py-3 text-right font-semibold">Total Heads</th>
+              <tr className="border-b border-slate-100 bg-slate-50/70 text-[10px] uppercase tracking-normal text-slate-500 sm:text-xs sm:tracking-wider">
+                <th className="px-2 py-2.5 font-semibold sm:px-4 sm:py-3">Pick-up Point</th>
+                <th className="px-2 py-2.5 text-right font-semibold sm:px-4 sm:py-3">Families</th>
+                <th className="px-2 py-2.5 text-right font-semibold sm:px-4 sm:py-3">Aged 10+</th>
+                <th className="px-2 py-2.5 text-right font-semibold sm:px-4 sm:py-3">Below 10</th>
+                <th className="px-2 py-2.5 text-right font-semibold sm:px-4 sm:py-3">
+                  Total<span className="hidden sm:inline"> Heads</span>
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -221,19 +223,19 @@ export function LiveTracker({ refreshTrigger = 0 }: LiveTrackerProps) {
                     key={row.transport}
                     className="transition-colors hover:bg-emerald-50/40"
                   >
-                    <td className="px-5 py-3.5 font-medium text-slate-800">
+                    <td className="px-2 py-2.5 font-medium text-slate-800 sm:px-4 sm:py-3.5">
                       {row.transport}
                     </td>
-                    <td className="px-5 py-3.5 text-right tabular-nums text-slate-700">
+                    <td className="px-2 py-2.5 text-right tabular-nums text-slate-700 sm:px-4 sm:py-3.5">
                       {loading ? '—' : row.total_families}
                     </td>
-                    <td className="px-5 py-3.5 text-right tabular-nums text-slate-700">
+                    <td className="px-2 py-2.5 text-right tabular-nums text-slate-700 sm:px-4 sm:py-3.5">
                       {loading ? '—' : row.total_adults}
                     </td>
-                    <td className="px-5 py-3.5 text-right tabular-nums text-slate-700">
+                    <td className="px-2 py-2.5 text-right tabular-nums text-slate-700 sm:px-4 sm:py-3.5">
                       {loading ? '—' : row.total_children}
                     </td>
-                    <td className="px-5 py-3.5 text-right font-semibold tabular-nums text-emerald-900">
+                    <td className="px-2 py-2.5 text-right font-semibold tabular-nums text-emerald-900 sm:px-4 sm:py-3.5">
                       {loading ? '—' : heads}
                     </td>
                   </tr>
@@ -242,17 +244,17 @@ export function LiveTracker({ refreshTrigger = 0 }: LiveTrackerProps) {
             </tbody>
             <tfoot>
               <tr className="border-t-2 border-emerald-900/10 bg-emerald-50/60 font-semibold text-emerald-950">
-                <td className="px-5 py-3.5">Grand Total</td>
-                <td className="px-5 py-3.5 text-right tabular-nums">
+                <td className="px-2 py-2.5 sm:px-4 sm:py-3.5">Grand Total</td>
+                <td className="px-2 py-2.5 text-right tabular-nums sm:px-4 sm:py-3.5">
                   {loading ? '—' : totals.families}
                 </td>
-                <td className="px-5 py-3.5 text-right tabular-nums">
+                <td className="px-2 py-2.5 text-right tabular-nums sm:px-4 sm:py-3.5">
                   {loading ? '—' : totals.adults}
                 </td>
-                <td className="px-5 py-3.5 text-right tabular-nums">
+                <td className="px-2 py-2.5 text-right tabular-nums sm:px-4 sm:py-3.5">
                   {loading ? '—' : totals.children}
                 </td>
-                <td className="px-5 py-3.5 text-right tabular-nums">
+                <td className="px-2 py-2.5 text-right tabular-nums sm:px-4 sm:py-3.5">
                   {loading ? '—' : totals.adults + totals.children}
                 </td>
               </tr>

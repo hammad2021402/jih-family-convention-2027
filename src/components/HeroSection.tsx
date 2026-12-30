@@ -51,9 +51,18 @@ export function HeroSection() {
         </div>
 
         {/* Deadline badge */}
-        <div className="animate-fade-up animate-delay-1 mb-3.5 inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-500/15 px-3.5 py-1 text-xs font-semibold text-gold-100 shadow-xs backdrop-blur-sm sm:px-4 sm:py-1.5 sm:text-sm">
+        <div className="animate-fade-up animate-delay-1 mb-3.5 inline-flex max-w-full items-center gap-2 rounded-full border border-gold-400/40 bg-gold-500/15 px-3.5 py-1.5 text-[11px] font-semibold leading-snug text-gold-100 shadow-xs backdrop-blur-sm sm:px-4 sm:text-sm">
           <Clock className="h-3.5 w-3.5 shrink-0 text-gold-400" />
-          <span>{REGISTRATION_DEADLINE_LABEL}</span>
+          <span>
+            {REGISTRATION_DEADLINE_LABEL.includes('11:59 PM') ? (
+              <>
+                {REGISTRATION_DEADLINE_LABEL.replace('11:59 PM', '')}
+                <span className="whitespace-nowrap">11:59 PM</span>
+              </>
+            ) : (
+              REGISTRATION_DEADLINE_LABEL
+            )}
+          </span>
         </div>
 
         {/* Main Heading */}
