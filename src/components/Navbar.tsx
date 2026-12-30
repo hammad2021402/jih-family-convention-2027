@@ -19,9 +19,11 @@ export function Navbar() {
           href="#top"
           className="flex items-center gap-2 text-emerald-950 transition-opacity hover:opacity-90 sm:gap-2.5"
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-950 text-xs font-bold tracking-wider text-gold-400 shadow-sm ring-1 ring-gold-400/35">
-            FC
-          </span>
+          <img
+            src="/jih-logo.png"
+            alt="Jamaat-e-Islami Hind Logo"
+            className="h-9 w-9 shrink-0 rounded-lg bg-white object-contain p-1 shadow-xs ring-1 ring-emerald-900/10 sm:h-10 sm:w-10"
+          />
           <span className="flex flex-col leading-tight">
             <span className="whitespace-nowrap font-serif text-[15px] font-bold tracking-tight text-emerald-950 sm:text-lg">
               {ORG_SHORT}

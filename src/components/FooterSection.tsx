@@ -58,11 +58,18 @@ export function FooterSection() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-cream-50/15 pt-6 text-xs text-emerald-100/75 sm:flex-row">
-          <p>
-            © 2027 {ORG_NAME} • {EVENT_TITLE} • {VENUE_NAME}
-          </p>
-          <div className="flex items-center gap-3">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-cream-50/15 pt-6 text-xs text-emerald-100/75 sm:flex-row">
+          <div className="flex items-center gap-2.5 text-center sm:text-left">
+            <img
+              src="/jih-logo.png"
+              alt="Jamaat-e-Islami Hind Logo"
+              className="h-8 w-8 shrink-0 rounded-lg bg-white object-contain p-1 shadow-xs"
+            />
+            <p>
+              © 2027 {ORG_NAME} • {EVENT_TITLE} • {VENUE_NAME}
+            </p>
+          </div>
+          <div className="flex shrink-0 items-center gap-3">
             <Link
               to="/my-tickets"
               className="font-medium text-emerald-100/80 underline-offset-4 transition-colors hover:text-gold-100 hover:underline"

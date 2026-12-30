@@ -22,13 +22,20 @@ export function RegisterPage() {
             <span>Back to Home</span>
           </Link>
 
-          <div className="min-w-0 text-right sm:text-center">
-            <p className="truncate font-serif text-base font-bold text-emerald-950 sm:text-lg">
-              {EVENT_TITLE}
-            </p>
-            <p className="hidden truncate text-[11px] font-medium text-emerald-800/75 sm:block">
-              {ORG_SHORT}
-            </p>
+          <div className="flex min-w-0 items-center gap-2.5">
+            <img
+              src="/jih-logo.png"
+              alt="Jamaat-e-Islami Hind Logo"
+              className="h-8 w-8 shrink-0 rounded-lg bg-white object-contain p-1 shadow-xs ring-1 ring-emerald-900/10 sm:h-9 sm:w-9"
+            />
+            <div className="min-w-0 text-left">
+              <p className="truncate font-serif text-base font-bold text-emerald-950 sm:text-lg">
+                {EVENT_TITLE}
+              </p>
+              <p className="hidden truncate text-[11px] font-medium text-emerald-800/75 sm:block">
+                {ORG_SHORT}
+              </p>
+            </div>
           </div>
 
           <div className="hidden shrink-0 items-center gap-1.5 rounded-full border border-emerald-900/10 bg-emerald-50/80 px-3 py-1.5 text-[11px] font-semibold text-emerald-900 sm:inline-flex">

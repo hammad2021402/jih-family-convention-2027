@@ -63,30 +63,46 @@ export function TicketPassCard({ ticket, cardRef }: TicketPassCardProps) {
             flexWrap: 'wrap',
           }}
         >
-          <div>
-            <p
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <img
+              src="/jih-logo.png"
+              alt="Jamaat-e-Islami Hind Logo"
+              crossOrigin="anonymous"
               style={{
-                fontSize: '11px',
-                fontWeight: 700,
-                letterSpacing: '0.16em',
-                textTransform: 'uppercase',
-                color: '#d8b24f',
-                margin: 0,
+                width: '44px',
+                height: '44px',
+                objectFit: 'contain',
+                backgroundColor: '#ffffff',
+                borderRadius: '10px',
+                padding: '4px',
+                flexShrink: 0,
               }}
-            >
-              {ORG_NAME}
-            </p>
-            <h3
-              style={{
-                fontSize: '24px',
-                fontWeight: 700,
-                fontFamily: '"Playfair Display", Georgia, serif',
-                margin: '4px 0 0',
-                color: '#fcfaf5',
-              }}
-            >
-              {EVENT_TITLE}
-            </h3>
+            />
+            <div>
+              <p
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 700,
+                  letterSpacing: '0.16em',
+                  textTransform: 'uppercase',
+                  color: '#d8b24f',
+                  margin: 0,
+                }}
+              >
+                {ORG_NAME}
+              </p>
+              <h3
+                style={{
+                  fontSize: '24px',
+                  fontWeight: 700,
+                  fontFamily: '"Playfair Display", Georgia, serif',
+                  margin: '4px 0 0',
+                  color: '#fcfaf5',
+                }}
+              >
+                {EVENT_TITLE}
+              </h3>
+            </div>
           </div>
 
           <span

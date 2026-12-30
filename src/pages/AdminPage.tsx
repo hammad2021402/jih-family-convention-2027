@@ -7,7 +7,6 @@ import {
   FileSpreadsheet,
   LayoutDashboard,
   Loader2,
-  Lock,
   LogOut,
   RefreshCw,
   Table2,
@@ -222,9 +221,11 @@ export function AdminPage() {
       <div className="islamic-pattern flex min-h-screen items-center justify-center px-4 py-12">
         <div className="w-full max-w-md rounded-3xl border border-gold-400/25 bg-cream-50 p-7 shadow-2xl sm:p-8">
           <div className="mb-6 text-center">
-            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-900 text-gold-400 shadow-sm">
-              <Lock className="h-5 w-5" />
-            </span>
+            <img
+              src="/jih-logo.png"
+              alt="Jamaat-e-Islami Hind Logo"
+              className="mx-auto h-14 w-14 rounded-2xl bg-white object-contain p-1.5 shadow-md ring-1 ring-emerald-900/10"
+            />
             <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-800">
               {ORG_SHORT}
             </p>
@@ -346,7 +347,7 @@ export function AdminPage() {
       {/* Top Admin Header */}
       <header className="sticky top-0 z-30 border-b border-emerald-900/10 bg-emerald-950 text-cream-50">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex min-w-0 items-center gap-3">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <Link
               to="/"
               className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-900 text-gold-400 transition-colors hover:bg-emerald-800"
@@ -354,8 +355,13 @@ export function AdminPage() {
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
+            <img
+              src="/jih-logo.png"
+              alt="Jamaat-e-Islami Hind Logo"
+              className="h-9 w-9 shrink-0 rounded-lg bg-white object-contain p-1 shadow-xs sm:h-10 sm:w-10"
+            />
             <div className="min-w-0">
-              <h1 className="font-serif text-base font-bold sm:text-lg">
+              <h1 className="truncate font-serif text-base font-bold sm:text-lg">
                 FC 2027 Admin
               </h1>
               <p className="truncate text-[11px] text-emerald-200/80" title={adminEmail}>
