@@ -10,7 +10,6 @@ import {
   Loader2,
   QrCode,
   ShieldCheck,
-  Smartphone,
   UploadCloud,
   X,
 } from 'lucide-react'
@@ -430,20 +429,47 @@ export function PaymentModal({ draft, totalAmount, onClose, onSuccess }: Payment
                       <button
                         type="button"
                         onClick={handleSaveQrImage}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-emerald-900/15 bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-900 transition-colors hover:bg-emerald-100"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-emerald-800 px-5 py-2.5 text-xs font-bold text-cream-50 shadow-sm transition-colors hover:bg-emerald-900"
                       >
                         <Download className="h-3.5 w-3.5" />
                         Save QR Image
                       </button>
-                      <a
-                        href={upiLink}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-emerald-900/15 bg-white px-4 py-2 text-xs font-semibold text-emerald-900 transition-colors hover:bg-cream-100 sm:hidden"
-                      >
-                        <Smartphone className="h-3.5 w-3.5" />
-                        Open UPI App
-                      </a>
+                      <CopyButton value={PAYMENT_CONFIG.upiId} label="UPI ID" />
                     </div>
                   </div>
+
+                  {/* Clear 3-Step Payment Guide */}
+                  <ol className="space-y-2 rounded-2xl border border-emerald-900/10 bg-emerald-50/60 p-4 text-xs leading-relaxed text-emerald-950">
+                    <li className="flex items-start gap-2.5">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-800 text-[10px] font-bold text-cream-50">
+                        1
+                      </span>
+                      <span>
+                        Tap <strong className="font-semibold">Save QR Image</strong> → Open PhonePe / GPay / Paytm →{' '}
+                        <strong className="font-semibold">Scan QR → Upload from Gallery</strong>.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-800 text-[10px] font-bold text-cream-50">
+                        2
+                      </span>
+                      <span>
+                        Or tap <strong className="font-semibold">Copy UPI ID</strong> (
+                        <code className="rounded bg-white px-1 py-0.5 font-mono font-semibold text-emerald-900">
+                          {PAYMENT_CONFIG.upiId}
+                        </code>
+                        ) and pay <strong className="font-semibold">{formatINR(totalAmount)}</strong> inside your UPI app.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-800 text-[10px] font-bold text-cream-50">
+                        3
+                      </span>
+                      <span>
+                        Return here, upload the screenshot (for auto-UTR fill) or enter the 12-digit UTR, and submit.
+                      </span>
+                    </li>
+                  </ol>
 
                   {/* Recipient Details */}
                   <div className="divide-y divide-slate-100 rounded-2xl border border-emerald-900/10 bg-white px-4">
