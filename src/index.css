@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-arabic: "Amiri", "Traditional Arabic", serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+
+  --color-cream-50: #fcfaf5;
+  --color-cream-100: #f7f3e8;
+  --color-cream-200: #eee6d3;
+  --color-cream-300: #e2d5b7;
+
+  --color-emerald-950: #042b21;
+  --color-emerald-900: #064031;
+  --color-emerald-800: #0a5844;
+  --color-emerald-700: #0f6f56;
+  --color-emerald-600: #158a6c;
+  --color-emerald-500: #1fa884;
+  --color-emerald-100: #d5f2e9;
+  --color-emerald-50: #edf9f5;
+
+  --color-gold-600: #a17822;
+  --color-gold-500: #c4962c;
+  --color-gold-400: #d8b24f;
+  --color-gold-100: #f7eed3;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream-50);
+    color: #1e293b;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.islamic-pattern {
+  background-color: #064031;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(216, 178, 79, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(31, 168, 132, 0.18) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23d8b24f' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M30 0l8.787 21.213L60 30l-21.213 8.787L30 60l-8.787-21.213L0 30l21.213-8.787z'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.font-arabic-verse {
+  font-family: var(--font-arabic);
+  line-height: 2.1;
+}
+
+.font-urdu-verse {
+  font-family: var(--font-urdu);
+  line-height: 2.35;
+}
+
+/* Smooth modal entry */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
